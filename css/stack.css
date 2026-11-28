@@ -54,15 +54,21 @@
 
 .stack-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 360px) 1fr;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
+}
+
+.stack-grid > * {
+  min-width: 0;
 }
 
 /* Sticky Nutrition Facts Label */
 .nutrition-label {
   position: sticky;
   top: 28px;
+  width: 100%;
+  box-sizing: border-box;
   background-color: #FAF8F4;
   color: #111110;
   border: 2px solid #111110;
@@ -301,7 +307,7 @@
 
 @media (max-width: 960px) {
   .stack-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .nutrition-label {
     position: static;
@@ -311,13 +317,26 @@
 
 @media (max-width: 640px) {
   .stack-section {
-    padding: 52px 18px;
+    padding: 48px 16px;
   }
   .nutrition-label {
     width: 100%;
     max-width: 100%;
+    padding: 16px 14px;
+  }
+  .nl-head h3 {
+    font-size: 1.65rem;
+  }
+  .nl-cal-num {
+    font-size: 1.75rem;
+  }
+  .nl-row {
+    font-size: 0.78rem;
+    gap: 8px;
   }
   .stack-tabs {
+    width: 100%;
+    max-width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
