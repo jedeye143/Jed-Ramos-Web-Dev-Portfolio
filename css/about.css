@@ -1,0 +1,367 @@
+/* ==========================================================================
+   About Section — Scroll-Driven 3D Peel-Away Chapter Deck
+   ========================================================================== */
+
+.about-runway {
+  position: relative;
+  z-index: 2;
+  height: 300vh;
+  width: 100%;
+  border-top: 1px solid var(--page-rule);
+}
+
+.about-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  padding: clamp(22px, 3vw, 38px) clamp(24px, 4.5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Continuous About Graffiti & Spray Mist (Hidden) */
+.about-bg-art {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.about-mist {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+}
+
+.am-1 {
+  top: 10%;
+  left: -8%;
+  width: 38vw;
+  height: 38vw;
+  min-width: 260px;
+  min-height: 260px;
+  background: radial-gradient(circle, rgba(232, 224, 210, 0.55) 0%, transparent 70%);
+}
+
+.am-2 {
+  bottom: 5%;
+  right: 5%;
+  width: 40vw;
+  height: 40vw;
+  min-width: 280px;
+  min-height: 280px;
+  background: radial-gradient(circle, rgba(17, 17, 16, 0.06) 0%, transparent 70%);
+}
+
+body[data-bg="beige"] .am-1 {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
+}
+
+body[data-bg="black"] .am-1 {
+  background: radial-gradient(circle, rgba(232, 224, 210, 0.14) 0%, transparent 70%);
+}
+
+body[data-bg="black"] .am-2 {
+  background: radial-gradient(circle, rgba(250, 248, 244, 0.06) 0%, transparent 70%);
+}
+
+.about-graf-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+}
+
+/* Parallax Background Chapter Watermark */
+.about-bg-num {
+  position: absolute;
+  right: 4%;
+  bottom: -6%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(14rem, 28vw, 28rem);
+  line-height: 0.78;
+  color: var(--page-ink);
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Top Progress Bar */
+.about-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--page-rule);
+  position: relative;
+  z-index: 2;
+}
+
+.about-kicker,
+.about-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--page-muted);
+}
+
+.about-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-progress-track {
+  width: clamp(90px, 14vw, 180px);
+  height: 3px;
+  background-color: var(--page-rule);
+  overflow: hidden;
+}
+
+.about-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--page-ink);
+}
+
+/* Split Sticky Stage */
+.about-stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  align-content: start;
+  padding-top: clamp(32px, 7vh, 76px);
+  gap: clamp(28px, 5vw, 72px);
+  position: relative;
+  z-index: 2;
+}
+
+.about-sub-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--page-muted);
+  margin-bottom: 16px;
+}
+
+.about-headline {
+  font-size: clamp(2.1rem, 4vw, 3.9rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+
+.about-lead {
+  max-width: 44ch;
+  font-size: clamp(0.94rem, 1.05vw, 1.06rem);
+  line-height: 1.65;
+  color: var(--page-muted);
+  margin-bottom: 28px;
+}
+
+.about-chapter-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.c-dot {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border: 1px solid var(--page-rule);
+  color: var(--page-muted);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.c-dot.is-active {
+  background-color: var(--page-ink);
+  color: var(--page-bg);
+  border-color: var(--page-ink);
+}
+
+/* 3D Peel-Away Deck */
+.about-deck-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1400px;
+}
+
+.about-deck {
+  position: relative;
+  width: clamp(300px, 34vw, 460px);
+  height: clamp(320px, 44vh, 410px);
+}
+
+.peel-card {
+  position: absolute;
+  inset: 0;
+  padding: clamp(22px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--page-rule);
+  box-shadow: 0 24px 60px rgba(17, 17, 16, 0.12);
+  will-change: transform, opacity;
+  transform-origin: top left;
+}
+
+.pc-white {
+  background-color: #FFFFFF;
+  color: var(--black);
+}
+
+.pc-beige {
+  background-color: var(--beige);
+  color: var(--black);
+}
+
+.pc-black {
+  background-color: #141413;
+  color: var(--white);
+  border-color: rgba(250, 248, 244, 0.18);
+}
+
+.pc-head,
+.pc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.pc-closer .pc-foot {
+  opacity: 1;
+}
+
+.pc-body {
+  padding: 16px 0;
+}
+
+.pc-body h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+.pc-body p {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  opacity: 0.82;
+}
+
+.pc-body .wit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  opacity: 1;
+}
+
+.pc-body code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 1px 5px;
+  background: rgba(17, 17, 16, 0.08);
+}
+
+.pc-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.pc-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Bottom Cue */
+.about-bottom-cue {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--page-rule);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--page-muted);
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Mobile & Tablet Adaptation
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .about-runway {
+    height: 240vh;
+  }
+  .about-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding: 20px 18px 24px;
+    gap: 14px;
+  }
+  .about-stage {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-content: center;
+  }
+  .about-headline {
+    font-size: clamp(1.65rem, 6.8vw, 2.3rem);
+    margin-bottom: 10px;
+  }
+  .about-lead {
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+  }
+  .about-deck {
+    width: 100%;
+    max-width: 380px;
+    height: 245px;
+  }
+  .peel-card {
+    padding: 18px;
+  }
+  .pc-body {
+    padding: 8px 0;
+  }
+  .pc-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .pc-body p {
+    font-size: 0.82rem;
+  }
+  .about-bottom-cue span:last-child {
+    display: none;
+  }
+}

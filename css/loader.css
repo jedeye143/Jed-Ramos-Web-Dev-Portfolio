@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Witty 3-Brain Rolodex Preloader — Drafting-Sheet Peel Exit
+   ========================================================================== */
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.site-loader.is-done {
+  pointer-events: none;
+}
+
+/* Trailing Warm Beige Curtain */
+.loader-beige-trail {
+  position: absolute;
+  inset: 0;
+  background-color: #E8E0D2;
+  transition: transform 0.92s cubic-bezier(0.77, 0, 0.175, 1) 0.1s;
+  will-change: transform;
+}
+
+.site-loader.is-done .loader-beige-trail {
+  transform: translate3d(0, -102%, 0);
+}
+
+.loader-sheet {
+  position: absolute;
+  inset: 0;
+  background-color: #111110;
+  color: #FAF8F4;
+  padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.82s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+/* Crisp Vertical Two-Tone Curtain Lift */
+.site-loader.is-done .loader-sheet {
+  transform: translate3d(0, -102%, 0);
+}
+
+.site-loader.is-done .ls-stage,
+.site-loader.is-done .ls-top,
+.site-loader.is-done .ls-foot {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.ls-top,
+.ls-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #9A9388;
+}
+
+.ls-foot {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.ls-step {
+  opacity: 0.35;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.ls-step.is-lit {
+  opacity: 1;
+  color: #E8E0D2;
+  font-weight: 600;
+}
+
+.ls-dash {
+  opacity: 0.25;
+}
+
+.ls-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ls-word-wrap {
+  overflow: hidden;
+  padding: 0.08em 0;
+}
+
+.ls-word {
+  display: inline-block;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(3.4rem, 11vw, 9.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: #E8E0D2;
+  animation: rolodexSnap 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ls-word.is-final {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  color: #FAF8F4;
+}
+
+@keyframes rolodexSnap {
+  from {
+    opacity: 0;
+    transform: translateY(65%) skewY(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0deg);
+  }
+}
+
+.ls-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  color: #FAF8F4;
+  opacity: 0.78;
+}
+
+.loader-skip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #9A9388;
+  border-bottom: 1px solid rgba(154, 147, 136, 0.4);
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.loader-skip:hover {
+  color: #E8E0D2;
+}

@@ -1,0 +1,582 @@
+/* ==========================================================================
+   Contact Section — Full-Bleed Matte Black "Mad-Libs Contract" Spread
+   ========================================================================== */
+
+.contact-section {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 0;
+  background-color: #111110;
+  color: #FAF8F4;
+  padding: clamp(44px, 6vw, 72px) clamp(24px, 4.5vw, 68px) clamp(32px, 4vh, 48px);
+  display: block;
+  overflow: hidden;
+  perspective: 1400px;
+}
+
+.contact-unfold {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vh, 40px);
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* Top Status & Mailbox Bar */
+.contract-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(250, 248, 244, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #9A9388;
+}
+
+.ct-mailbox {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tz-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #4ADE80;
+  animation: pulseAvail 2.4s ease-in-out infinite;
+}
+
+.ct-sep {
+  opacity: 0.35;
+}
+
+.ct-email {
+  color: var(--beige);
+  border-bottom: 1px solid rgba(232, 224, 210, 0.35);
+  padding-bottom: 1px;
+}
+
+.ct-copy {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(232, 224, 210, 0.3);
+  color: var(--beige);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ct-copy:hover {
+  background-color: var(--beige);
+  color: #111110;
+}
+
+/* ==========================================================================
+   Mad-Libs Interactive Contract Body + Live Seal Panel
+   ========================================================================== */
+
+.contract-stage {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 68px);
+  width: 100%;
+}
+
+.contract-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vh, 34px);
+  width: 100%;
+}
+
+/* Right Side: Crisp Warm-Beige Editorial Studio Card */
+.contact-beige-card {
+  background-color: var(--beige);
+  color: #111110;
+  padding: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cbc-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: #5C564D;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(17, 17, 16, 0.14);
+}
+
+.cbc-title {
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.cbc-sub {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #4D4840;
+}
+
+.cbc-sub.wit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #111110;
+}
+
+.cbc-facts {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px dashed rgba(17, 17, 16, 0.22);
+}
+
+.cbc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(17, 17, 16, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+}
+
+.cbc-row span {
+  color: #5C564D;
+}
+
+.cbc-row strong {
+  font-weight: 600;
+  color: #111110;
+}
+
+.contract-preface {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: #9A9388;
+}
+
+.contract-preface.wit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  letter-spacing: 0;
+  color: var(--beige);
+}
+
+.madlibs-body {
+  font-size: clamp(1.65rem, 3.4vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  color: #FAF8F4;
+}
+
+.ml-input {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08em;
+  color: var(--beige);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(232, 224, 210, 0.35);
+  padding: 0 8px 2px;
+  margin: 0 6px;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ml-name {
+  width: clamp(180px, 22vw, 320px);
+}
+
+.ml-email {
+  width: clamp(220px, 28vw, 420px);
+}
+
+.ml-input::placeholder {
+  color: rgba(232, 224, 210, 0.32);
+}
+
+.ml-input:focus {
+  border-bottom-color: var(--beige);
+  background-color: rgba(232, 224, 210, 0.06);
+}
+
+/* Inline Objective Selector */
+.ml-obj-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  vertical-align: middle;
+  margin: 0 8px;
+}
+
+.obj-btn {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
+  letter-spacing: 0.06em;
+  padding: 8px 14px;
+  border: 1px solid rgba(232, 224, 210, 0.28);
+  color: rgba(250, 248, 244, 0.65);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.obj-btn:hover {
+  border-color: var(--beige);
+  color: #FAF8F4;
+}
+
+.obj-btn.is-active {
+  background-color: var(--beige);
+  color: #111110;
+  border-color: var(--beige);
+  font-weight: 600;
+}
+
+/* Inline Message Line */
+.ml-note-wrap {
+  margin-top: 14px;
+}
+
+.ml-textarea {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.4vw, 2.3rem);
+  line-height: 1.35;
+  color: var(--beige);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(232, 224, 210, 0.32);
+  padding: 6px 4px;
+  outline: none;
+  resize: vertical;
+  min-height: 76px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ml-textarea::placeholder {
+  color: rgba(232, 224, 210, 0.3);
+}
+
+.ml-textarea:focus {
+  border-bottom-color: var(--beige);
+  background-color: rgba(232, 224, 210, 0.05);
+}
+
+/* Signature & Submit Row */
+.contract-sign-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 12px;
+}
+
+.sign-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #9A9388;
+}
+
+.df-submit {
+  padding: 16px 34px;
+  background-color: var(--beige);
+  color: #111110;
+  font-size: 0.96rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.25s var(--ease), background-color 0.25s ease;
+}
+
+.df-submit:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.df-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.df-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  min-height: 20px;
+  color: var(--beige);
+}
+
+.df-status.is-error {
+  color: #F87171;
+}
+
+/* ==========================================================================
+   Mobile & Tablet
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .contract-stage {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .contact-section {
+    padding: 36px 18px 24px;
+  }
+  .madlibs-body {
+    font-size: clamp(1.18rem, 4.6vw, 1.5rem);
+    line-height: 1.65;
+  }
+  .ml-break {
+    display: none;
+  }
+  .ml-input {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 0 5px 2px;
+  }
+  .ml-name {
+    width: 128px;
+  }
+  .ml-email {
+    width: 175px;
+  }
+  .ml-obj-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 4px;
+  }
+  .obj-btn {
+    font-size: 0.6rem;
+    padding: 5px 9px;
+  }
+  .ml-textarea {
+    font-size: 1.15rem;
+    padding: 6px 0;
+  }
+  .df-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Custom Witty SweetAlert-Style Dispatch Modal
+   ========================================================================== */
+
+.wit-alert-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(11, 11, 10, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.wit-alert-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wit-alert-card {
+  width: min(440px, 100%);
+  background-color: #FAF8F4;
+  color: #111110;
+  border: 1px solid rgba(17, 17, 16, 0.2);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  transform: scale(0.84) translateY(16px);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wit-alert-backdrop.is-open .wit-alert-card {
+  transform: scale(1) translateY(0);
+}
+
+.wa-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(17, 17, 16, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: #6E685F;
+}
+
+.wa-stamp {
+  padding: 3px 9px;
+  background-color: var(--beige);
+  color: #111110;
+  border: 1.5px solid #111110;
+  font-weight: 600;
+  transform: rotate(-4deg);
+}
+
+.wit-alert-backdrop.is-open .wa-stamp {
+  animation: waStampSlam 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+
+@keyframes waStampSlam {
+  0% { opacity: 0; transform: rotate(-10deg) scale(1.7); }
+  100% { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+
+.wa-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.wa-icon {
+  width: 56px;
+  height: 56px;
+  color: #111110;
+}
+
+.wa-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wa-circle {
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+}
+
+.wa-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+}
+
+.wit-alert-backdrop.is-open .wa-circle {
+  animation: drawCircle 0.55s var(--ease) 0.1s forwards;
+}
+
+.wit-alert-backdrop.is-open .wa-check {
+  animation: drawCheck 0.35s var(--ease) 0.45s forwards;
+}
+
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+.wa-title {
+  width: 100%;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.wa-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+}
+
+.wa-msg {
+  width: 100%;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #5C564D;
+  max-width: 36ch;
+  overflow-wrap: anywhere;
+}
+
+.wa-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.wa-download {
+  width: 100%;
+  padding: 13px 20px;
+  background-color: var(--beige);
+  color: #111110;
+  border: 1px solid rgba(17, 17, 16, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.wa-download:hover {
+  background-color: #DFD5C3;
+  transform: translateY(-2px);
+}
+
+.wa-download[hidden] {
+  display: none;
+}
+
+.wa-close {
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #111110;
+  color: #FAF8F4;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.wa-close:hover {
+  background-color: #262624;
+  transform: translateY(-2px);
+}

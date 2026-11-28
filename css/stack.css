@@ -1,0 +1,324 @@
+/* ==========================================================================
+   STACK SECTION — Matte Black Spec Sheet + Paper White Nutrition Label
+   ========================================================================== */
+
+.stack-section {
+  position: relative;
+  z-index: 4;
+  background-color: #111110;
+  color: #FAF8F4;
+  padding: clamp(68px, 10vh, 116px) clamp(24px, 4.5vw, 68px);
+  border-top: 1px solid rgba(250, 248, 244, 0.14);
+}
+
+.stack-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(250, 248, 244, 0.18);
+  margin-bottom: clamp(32px, 5vh, 52px);
+}
+
+.stack-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #A8A095;
+  margin-bottom: 10px;
+}
+
+.stack-headline {
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.stack-sub {
+  max-width: 40ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #CFC8BC;
+}
+
+.stack-sub.wit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: #E8E0D2;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+/* Sticky Nutrition Facts Label */
+.nutrition-label {
+  position: sticky;
+  top: 28px;
+  background-color: #FAF8F4;
+  color: #111110;
+  border: 2px solid #111110;
+  padding: 20px 18px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+}
+
+.nl-head h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.nl-serving {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.nl-thick-bar {
+  height: 8px;
+  background-color: #111110;
+  margin: 10px 0;
+}
+
+.nl-med-bar {
+  height: 4px;
+  background-color: #111110;
+  margin: 8px 0;
+}
+
+.nl-cal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.nl-small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+}
+
+.nl-cal-row strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.nl-cal-num {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.nl-dv-head {
+  display: flex;
+  justify-content: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #111110;
+}
+
+.nl-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.nl-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(17, 17, 16, 0.22);
+}
+
+.nl-row.nl-indent {
+  padding-left: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #5A544B;
+}
+
+.nl-row.nl-zero {
+  background-color: #E8E0D2;
+  padding: 6px 6px;
+}
+
+.nl-foot {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.45;
+  color: #4D4840;
+}
+
+/* Toolbelt Filter Tabs + Meter Rows */
+.stack-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.st-tab {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 9px 14px;
+  border: 1px solid rgba(250, 248, 244, 0.24);
+  color: #CFC8BC;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.st-tab:hover {
+  border-color: #FAF8F4;
+  color: #FAF8F4;
+}
+
+.st-tab.is-active {
+  background-color: #E8E0D2;
+  color: #111110;
+  border-color: #E8E0D2;
+  font-weight: 600;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(250, 248, 244, 0.28);
+}
+
+.stack-item {
+  position: relative;
+  padding: 20px 6px;
+  border-bottom: 1px solid rgba(250, 248, 244, 0.14);
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) 1fr;
+  gap: 12px 28px;
+  align-items: baseline;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.55s var(--ease) var(--stagger, 0ms),
+    transform 0.55s var(--ease) var(--stagger, 0ms),
+    background-color 0.25s ease,
+    padding-left 0.25s var(--ease);
+}
+
+.stack-item.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stack-item.is-hidden {
+  display: none;
+}
+
+.stack-item:hover {
+  background-color: rgba(232, 224, 210, 0.05);
+  padding-left: 14px;
+}
+
+.si-top {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.si-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #FAF8F4;
+}
+
+.si-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #9C9488;
+}
+
+.si-note {
+  grid-column: 2;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #A8A095;
+  margin-top: 2px;
+}
+
+.si-note.wit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  color: #E8E0D2;
+}
+
+.si-pills {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+}
+
+.si-pill {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: #FAF8F4;
+  transition: color 0.2s ease;
+}
+
+.si-pill:not(:last-child)::after {
+  content: "·";
+  margin: 0 10px;
+  color: rgba(232, 224, 210, 0.42);
+}
+
+.stack-item:hover .si-pill {
+  color: #E8E0D2;
+}
+
+.si-pill.is-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: #CFC8BC;
+}
+
+@media (max-width: 960px) {
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+  .nutrition-label {
+    position: static;
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stack-section {
+    padding: 52px 18px;
+  }
+  .stack-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .si-note,
+  .si-pills {
+    grid-column: 1;
+  }
+}

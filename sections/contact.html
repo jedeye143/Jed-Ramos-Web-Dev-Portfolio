@@ -1,0 +1,150 @@
+<!-- =========================================================================
+     CONTACT SECTION — Interactive "Fill-in-the-Blank" Studio Contract
+     ========================================================================= -->
+<section class="contact-section" id="contact" aria-label="Contact Jed">
+  <div class="contact-unfold" id="contactUnfold">
+    <!-- Top Status & Direct Mailbox Strip -->
+    <div class="contract-topbar">
+      <span class="ct-kicker">04 / CONTACT — THE ONE-PAGE CONTRACT</span>
+
+      <div class="ct-mailbox">
+        <span class="tz-dot" aria-hidden="true"></span>
+        <span>PH (GMT+8) · <span id="manilaTime">00:00</span></span>
+        <span class="ct-sep">/</span>
+        <a href="mailto:jedramos246@gmail.com" class="ct-email">jedramos246@gmail.com</a>
+        <button type="button" class="ct-copy" id="copyEmailBtn">Copy</button>
+      </div>
+    </div>
+
+    <!-- Centerpiece: Mad-Libs Contract (Left) + Live Contract Seal (Right) -->
+    <div class="contract-stage">
+      <form class="contract-form" id="contactForm">
+        <p class="contract-preface pro-copy">
+          Fill in the blanks below to skip the small talk and start building:
+        </p>
+        <p class="contract-preface honest-copy wit">
+          “No 12-field intake forms. Just fill in the blanks and hit send:”
+        </p>
+
+        <div class="madlibs-body">
+          <span class="ml-text">Hey Jed, I’m</span>
+          <input
+            type="text"
+            id="senderName"
+            name="name"
+            class="ml-input ml-name"
+            required
+            placeholder="your name"
+            autocomplete="name"
+            aria-label="Your name"
+          />
+          <span class="ml-text">and you can reach me at</span>
+          <input
+            type="email"
+            id="senderEmail"
+            name="email"
+            class="ml-input ml-email"
+            required
+            placeholder="your@email.com"
+            autocomplete="email"
+            aria-label="Your email"
+          /><span class="ml-text ml-punct">.</span>
+          <br class="ml-break" />
+          <span class="ml-text">Let’s talk about</span>
+
+          <span class="ml-obj-wrap" role="radiogroup" aria-label="Project objective">
+            <button type="button" class="obj-btn is-active" data-obj="General Inquiry">General Inquiry</button>
+            <button type="button" class="obj-btn" data-obj="Contract Work">Contract Work</button>
+            <button type="button" class="obj-btn" data-obj="Collaboration">Collaboration</button>
+            <button type="button" class="obj-btn" data-obj="Design Studio">Design Studio</button>
+          </span>
+          <input type="hidden" name="objective" id="objectiveInput" value="General Inquiry" />
+          <span class="ml-text ml-punct">—</span>
+
+          <div class="ml-note-wrap">
+            <textarea
+              id="senderMessage"
+              name="message"
+              class="ml-textarea"
+              rows="2"
+              required
+              placeholder="tell me what we’re building, your timeline, or just say hi..."
+              aria-label="Project brief message"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Signature / Submit Row -->
+        <div class="contract-sign-row">
+          <div class="sign-meta">
+            <span class="sm-tag">DIRECT TO: JEDRAMOS246@GMAIL.COM</span>
+            <span class="sm-sla">AVG REPLY: &lt; 4 HOURS</span>
+          </div>
+
+          <button type="submit" class="df-submit" id="submitBtn">
+            <span class="pro-copy">Sign &amp; Send</span>
+            <span class="honest-copy">Lock Jed In</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <p class="df-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Right Side: Crisp Warm-Beige Editorial Studio Card -->
+      <aside class="contact-beige-card" aria-label="Direct contact details">
+        <div class="cbc-top">
+          <span>DIRECT LINE</span>
+          <span>MANILA · GMT+8</span>
+        </div>
+
+        <div class="cbc-mid">
+          <h3 class="cbc-title">Ready when <em class="serif">you</em> are.</h3>
+          <p class="cbc-sub pro-copy">
+            Full-time roles, contract sprints, or design-to-code builds.
+          </p>
+          <p class="cbc-sub honest-copy wit">
+            “Skip the 4-round recruiter maze. Just email me directly.”
+          </p>
+        </div>
+
+        <div class="cbc-facts">
+          <div class="cbc-row"><span>STATUS</span><strong>Available Now</strong></div>
+          <div class="cbc-row"><span>REPLY TIME</span><strong>&lt; 4 Hours</strong></div>
+          <div class="cbc-row"><span>EMAIL</span><strong>jedramos246@gmail.com</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Final Portfolio Footer -->
+  </div>
+
+  <!-- Custom Witty SweetAlert-Style Dispatch Modal -->
+  <div class="wit-alert-backdrop" id="witAlert" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="witAlertTitle">
+    <div class="wit-alert-card" id="witAlertCard">
+      <div class="wa-topbar">
+        <span>TRANSMISSION // STATUS</span>
+        <span class="wa-stamp" id="witAlertStamp">SENT ✓</span>
+      </div>
+
+      <div class="wa-body">
+        <div class="wa-icon" id="witAlertIcon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" class="wa-svg">
+            <circle class="wa-circle" cx="26" cy="26" r="23" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path class="wa-check" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 27l7 7 15-15"/>
+          </svg>
+        </div>
+
+        <h3 class="wa-title" id="witAlertTitle">Brief received.</h3>
+        <p class="wa-msg" id="witAlertMsg">
+          Jed is already brewing iced coffee and reading your note.
+        </p>
+      </div>
+
+      <div class="wa-actions">
+        <button type="button" class="wa-download" id="witAlertDownload">Download Receipt ↓</button>
+        <button type="button" class="wa-close" id="witAlertClose">Back to Portfolio ✓</button>
+      </div>
+    </div>
+  </div>
+</section>
