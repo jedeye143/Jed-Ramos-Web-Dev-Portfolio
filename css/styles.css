@@ -1135,14 +1135,15 @@ body[data-bg="black"] .receipt-tape:hover {
 .section-seam {
   position: relative;
   z-index: 5;
-  width: calc(100% - clamp(24px, 6vw, 96px));
-  margin: clamp(24px, 4.5vh, 48px) auto;
-  padding: clamp(22px, 3.5vh, 34px) clamp(20px, 3.5vw, 44px);
+  width: 100%;
+  margin: clamp(24px, 4.5vh, 48px) 0;
+  padding: clamp(22px, 3.5vh, 34px) clamp(20px, 4.5vw, 68px);
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 16px 28px;
-  border: 1px dashed rgba(17, 17, 16, 0.3);
+  border-top: 1px dashed rgba(17, 17, 16, 0.3);
+  border-bottom: 1px dashed rgba(17, 17, 16, 0.3);
 }
 
 .section-seam.seam-beige {
@@ -1180,11 +1181,11 @@ body[data-bg="black"] .receipt-tape:hover {
 
 @media (max-width: 760px) {
   .section-seam {
-    width: calc(100% - 28px);
-    margin: 22px auto;
+    width: 100%;
+    margin: 22px 0;
     grid-template-columns: 1fr auto;
     gap: 8px 14px;
-    padding: 18px 16px;
+    padding: 18px 18px;
   }
 
   .ss-wit {
