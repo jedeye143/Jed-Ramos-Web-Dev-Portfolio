@@ -332,7 +332,8 @@ body[data-bg="black"] .am-2 {
   }
   .about-stage {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
+    padding-top: 8px;
     align-content: center;
   }
   .about-headline {

@@ -191,6 +191,9 @@
 }
 
 @media (max-width: 860px) {
+  .site-footer {
+    padding: 44px 18px 92px;
+  }
   .sf-top {
     grid-template-columns: 1fr;
   }

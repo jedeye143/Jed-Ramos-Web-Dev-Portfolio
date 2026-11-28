@@ -42,7 +42,7 @@
         const scaled = curP * totalTransitions;
         const activeIdx = Math.min(slides.length - 1, Math.round(scaled));
 
-        if (counter) counter.textContent = `0${activeIdx + 1} / 05`;
+        if (counter) counter.textContent = `0${activeIdx + 1} / 0${slides.length}`;
         jumps.forEach((btn, i) => btn.classList.toggle('is-active', i === activeIdx));
 
         slides.forEach((slide, i) => {
@@ -234,6 +234,7 @@
     });
 
     function updateThumbParallax() {
+      if (window.innerWidth <= 760) return;
       const vh = window.innerHeight;
       archRows.forEach((row) => {
         if (row.classList.contains('is-hidden')) return;

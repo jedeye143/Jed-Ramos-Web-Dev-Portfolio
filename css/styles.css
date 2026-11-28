@@ -1363,8 +1363,27 @@ body[data-bg="black"] .shapes-bg .sb-2 {
 }
 
 @media (max-width: 760px) {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .header .nav {
     display: none;
+  }
+
+  .site-footer {
+    padding-bottom: 88px;
+  }
+
+  .shapes-bg .sb-tl,
+  .shapes-bg .sb-tr {
+    width: clamp(130px, 34vw, 210px);
+  }
+
+  .shapes-bg .sb-bl,
+  .shapes-bg .sb-br {
+    width: clamp(180px, 52vw, 320px);
   }
 
   .mobile-dock {

@@ -45,13 +45,13 @@
       clockEl.textContent = `${phTime} · GMT+8`;
       if (noteEl) {
         if (hour24 >= 0 && hour24 < 6) {
-          noteEl.textContent = 'Late-night hours in Manila — probably debugging or asleep.';
+          noteEl.textContent = 'Late-night hours in Moises Padilla — probably debugging or asleep.';
         } else if (hour24 >= 6 && hour24 < 12) {
-          noteEl.textContent = 'Morning in Manila — coffee active, inbox open.';
+          noteEl.textContent = 'Morning in Moises Padilla — coffee active, inbox open.';
         } else if (hour24 >= 12 && hour24 < 19) {
-          noteEl.textContent = 'Afternoon in Manila — shipping code & pixels.';
+          noteEl.textContent = 'Afternoon in Moises Padilla — shipping code & pixels.';
         } else {
-          noteEl.textContent = 'Evening in Manila — still replying faster than agencies.';
+          noteEl.textContent = 'Evening in Moises Padilla — still replying faster than agencies.';
         }
       }
     }

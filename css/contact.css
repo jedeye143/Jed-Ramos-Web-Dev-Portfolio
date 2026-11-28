@@ -362,7 +362,8 @@
   }
   .ml-input {
     display: inline-block;
-    margin: 0 5px;
+    max-width: 100%;
+    margin: 0 4px;
     padding: 0 5px 2px;
   }
   .ml-name {

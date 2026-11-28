@@ -92,6 +92,10 @@
     }
 
     function animateUnfold() {
+      if (window.innerWidth <= 760) {
+        if (unfold) unfold.style.transform = '';
+        return;
+      }
       if (unfold) {
         curP += (targetP - curP) * 0.14;
         const rotX = (1 - curP) * -16;
@@ -198,7 +202,7 @@
       y += 20;
       ctx.fillStyle = '#6E685F';
       ctx.font = '400 14px "IBM Plex Mono", monospace';
-      ctx.fillText(`MANILA (GMT+8) · ${data.timestamp}`, left, y);
+      ctx.fillText(`NEGROS OCCIDENTAL (GMT+8) · ${data.timestamp}`, left, y);
 
       // Dashed Divider
       const drawDash = (yy) => {

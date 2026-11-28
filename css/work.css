@@ -5,7 +5,7 @@
 .work-runway {
   position: relative;
   z-index: 3;
-  height: 430vh;
+  height: 490vh;
   width: 100%;
 }
 
@@ -720,7 +720,7 @@
 
 @media (max-width: 900px) {
   .work-runway {
-    height: 360vh;
+    height: 410vh;
   }
   .wt-bar {
     padding: 12px 18px;
@@ -734,9 +734,15 @@
   }
   .wt-jumps {
     width: 100%;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    padding-bottom: 2px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px 14px;
+    padding-bottom: 4px;
+  }
+  .wt-jumps::-webkit-scrollbar {
+    display: none;
   }
   .wt-jump {
     white-space: nowrap;

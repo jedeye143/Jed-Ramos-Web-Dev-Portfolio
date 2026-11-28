@@ -62,7 +62,7 @@
       {
         file: 'DOSSIER // Q.04',
         stamp: 'VERDICT: GMT+8 ADVANTAGE ✓',
-        q: '“You’re in Manila (GMT+8). Will timezone lag kill our sprint?”',
+        q: '“You’re in Negros Occidental (GMT+8). Will timezone lag kill our sprint?”',
         official:
           'Not at all. I work smoothly with async US, EU, and APAC teams using GitHub, Azure DevOps, Loom walkthroughs, and live preview links.',
         truth:

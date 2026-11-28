@@ -313,6 +313,22 @@
   .stack-section {
     padding: 52px 18px;
   }
+  .nutrition-label {
+    width: 100%;
+    max-width: 100%;
+  }
+  .stack-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .stack-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .st-tab {
+    white-space: nowrap;
+  }
   .stack-item {
     grid-template-columns: 1fr;
     gap: 8px;
