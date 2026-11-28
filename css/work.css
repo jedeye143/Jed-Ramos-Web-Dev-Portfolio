@@ -734,22 +734,30 @@
   }
   .wt-jumps {
     width: 100%;
-    flex-wrap: wrap;
-    overflow: visible;
-    gap: 6px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 10px;
     padding-bottom: 2px;
+    align-items: center;
   }
   .wt-jump {
     white-space: nowrap;
-    font-size: 0.58rem;
-    padding: 4px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+    max-width: 2.2ch;
+    font-size: 0.68rem;
+    padding: 4px 0;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    opacity: 0.45;
+    transition: max-width 0.38s var(--ease), opacity 0.25s ease, border-color 0.25s ease;
   }
   .wt-jump.is-active {
-    border-color: currentColor;
+    max-width: 16ch;
+    opacity: 1;
+    border-bottom-color: currentColor;
   }
   .curtain-slide {
-    padding: 122px 18px 44px;
+    padding: 96px 18px 44px;
     align-items: center;
   }
   .cs-grid {
