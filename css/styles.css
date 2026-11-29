@@ -1203,6 +1203,13 @@ body[data-bg="black"] .receipt-tape:hover {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 86%, transparent 100%);
+}
+
+.container > .shapes-bg {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
 }
 
 .shapes-bg .sb-line {

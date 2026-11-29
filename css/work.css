@@ -519,6 +519,9 @@
 }
 
 .ad-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
   font-size: clamp(1.5rem, 2.6vw, 2.2rem);
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -526,17 +529,28 @@
   color: var(--page-ink);
 }
 
-.ad-wit {
-  font-size: 0.9rem;
-  color: var(--page-muted);
-  max-width: 48ch;
+.ad-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78em;
+  opacity: 0.42;
 }
 
-.ad-wit.wit {
+.ad-wit {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.12rem;
-  color: var(--page-ink);
+  color: var(--page-muted);
+  max-width: 52ch;
+}
+
+.ad-code {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.8em;
+  padding: 1px 6px;
+  background-color: rgba(17, 17, 16, 0.06);
+  border-radius: 3px;
 }
 
 .arch-row {
