@@ -141,8 +141,7 @@ body[data-bg="black"] .am-2 {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  align-content: start;
-  padding-top: clamp(32px, 7vh, 76px);
+  align-content: center;
   gap: clamp(28px, 5vw, 72px);
   position: relative;
   z-index: 2;
@@ -190,6 +189,36 @@ body[data-bg="black"] .am-2 {
   background-color: var(--page-ink);
   color: var(--page-bg);
   border-color: var(--page-ink);
+}
+
+.about-mini-ledger {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--page-rule);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 420px;
+}
+
+.aml-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aml-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--page-muted);
+}
+
+.aml-cell strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--page-ink);
 }
 
 /* 3D Peel-Away Deck */
