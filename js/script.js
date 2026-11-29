@@ -293,4 +293,21 @@
   document
     .querySelectorAll('#aboutMount, #stackMount, #workMount, #certsMount, #faqMount, #contactMount, #footerMount')
     .forEach((m) => mountObserver.observe(m, { childList: true }));
+
+  // Interactive Fragile Tear-Strip Rip Feedback
+  document.querySelectorAll('.section-seam').forEach((seam) => {
+    const tag = seam.querySelector('.ss-tag');
+    const origText = tag ? tag.textContent : '';
+    seam.addEventListener('click', () => {
+      seam.classList.remove('is-ripping');
+      void seam.offsetWidth;
+      seam.classList.add('is-ripping');
+      if (tag) {
+        tag.textContent = '✂ CAREFUL — STILL HOLDING!';
+        setTimeout(() => {
+          tag.textContent = origText;
+        }, 1200);
+      }
+    });
+  });
 })();

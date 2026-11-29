@@ -589,6 +589,7 @@ body.is-honest span.honest-copy {
     opacity: 0;
     transform: rotate(-12deg) scale(1.75);
   }
+
   100% {
     opacity: 1;
     transform: rotate(-4deg) scale(1);
@@ -1147,7 +1148,7 @@ body[data-bg="black"] .receipt-tape:hover {
   }
 }
 
-/* Witty Editorial Serrated Receipt-Tear Section Separators */
+/* Witty Editorial Fragile Serrated Receipt-Tear Section Separators */
 .section-seam {
   position: relative;
   z-index: 5;
@@ -1159,8 +1160,32 @@ body[data-bg="black"] .receipt-tape:hover {
   align-items: center;
   gap: 16px 28px;
   --seam-bg: #E8E0D2;
+  --seam-hole: rgba(17, 17, 16, 0.24);
   background-color: var(--seam-bg);
-  filter: drop-shadow(0 10px 22px rgba(17, 17, 16, 0.07));
+  background-image:
+    radial-gradient(circle at 8px 6px, var(--seam-hole) 1.5px, transparent 1.7px),
+    radial-gradient(circle at 8px calc(100% - 6px), var(--seam-hole) 1.5px, transparent 1.7px);
+  background-size: 16px 100%;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 8px 18px rgba(17, 17, 16, 0.14));
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), filter 0.3s ease;
+}
+
+.section-seam:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 12px 24px rgba(17, 17, 16, 0.2));
+}
+
+.section-seam.is-ripping {
+  animation: seamRip 0.55s var(--ease);
+}
+
+@keyframes seamRip {
+  0% { transform: rotate(0deg) scaleY(1); }
+  30% { transform: rotate(-0.7deg) translateY(3px) scaleY(0.96); }
+  70% { transform: rotate(0.35deg) translateY(-2px) scaleY(1.02); }
+  100% { transform: rotate(0deg) scaleY(1); }
 }
 
 .section-seam::before,
@@ -1169,14 +1194,14 @@ body[data-bg="black"] .receipt-tape:hover {
   position: absolute;
   left: 0;
   right: 0;
-  height: 10px;
-  background-size: 18px 10px;
+  height: 11px;
+  background-size: 18px 11px;
   background-repeat: repeat-x;
   pointer-events: none;
 }
 
 .section-seam::before {
-  top: -10px;
+  top: -11px;
   background-image:
     linear-gradient(135deg, transparent 50%, var(--seam-bg) 50%),
     linear-gradient(225deg, transparent 50%, var(--seam-bg) 50%);
@@ -1184,7 +1209,7 @@ body[data-bg="black"] .receipt-tape:hover {
 }
 
 .section-seam::after {
-  bottom: -10px;
+  bottom: -11px;
   background-image:
     linear-gradient(315deg, transparent 50%, var(--seam-bg) 50%),
     linear-gradient(45deg, transparent 50%, var(--seam-bg) 50%);
@@ -1193,16 +1218,19 @@ body[data-bg="black"] .receipt-tape:hover {
 
 .section-seam.seam-beige {
   --seam-bg: #E8E0D2;
+  --seam-hole: rgba(17, 17, 16, 0.24);
   color: #111110;
 }
 
 .section-seam.seam-white {
   --seam-bg: #FAF8F4;
+  --seam-hole: rgba(17, 17, 16, 0.24);
   color: #111110;
 }
 
 .section-seam.seam-black {
   --seam-bg: #111110;
+  --seam-hole: rgba(232, 224, 210, 0.35);
   color: #E8E0D2;
 }
 
@@ -1251,7 +1279,7 @@ body[data-bg="black"] .receipt-tape:hover {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 86%, transparent 100%);
 }
 
-.container > .shapes-bg {
+.container>.shapes-bg {
   mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
 }
@@ -1416,6 +1444,7 @@ body[data-bg="black"] .shapes-bg .sb-2 {
 }
 
 @media (max-width: 760px) {
+
   a,
   button {
     -webkit-tap-highlight-color: transparent;
