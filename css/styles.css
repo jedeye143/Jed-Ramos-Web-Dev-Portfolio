@@ -1147,35 +1147,63 @@ body[data-bg="black"] .receipt-tape:hover {
   }
 }
 
-/* Witty Editorial Tear-Strip Section Separators */
+/* Witty Editorial Serrated Receipt-Tear Section Separators */
 .section-seam {
   position: relative;
   z-index: 5;
   width: 100%;
-  margin: clamp(24px, 4.5vh, 48px) 0;
+  margin: clamp(28px, 5vh, 52px) 0;
   padding: clamp(22px, 3.5vh, 34px) clamp(20px, 4.5vw, 68px);
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 16px 28px;
-  border-top: 1px dashed rgba(17, 17, 16, 0.3);
-  border-bottom: 1px dashed rgba(17, 17, 16, 0.3);
+  --seam-bg: #E8E0D2;
+  background-color: var(--seam-bg);
+  filter: drop-shadow(0 10px 22px rgba(17, 17, 16, 0.07));
+}
+
+.section-seam::before,
+.section-seam::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-size: 18px 10px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.section-seam::before {
+  top: -10px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, var(--seam-bg) 50%),
+    linear-gradient(225deg, transparent 50%, var(--seam-bg) 50%);
+  background-position: 0 0, 9px 0;
+}
+
+.section-seam::after {
+  bottom: -10px;
+  background-image:
+    linear-gradient(315deg, transparent 50%, var(--seam-bg) 50%),
+    linear-gradient(45deg, transparent 50%, var(--seam-bg) 50%);
+  background-position: 0 0, 9px 0;
 }
 
 .section-seam.seam-beige {
-  background-color: #E8E0D2;
+  --seam-bg: #E8E0D2;
   color: #111110;
 }
 
 .section-seam.seam-white {
-  background-color: #FAF8F4;
+  --seam-bg: #FAF8F4;
   color: #111110;
 }
 
 .section-seam.seam-black {
-  background-color: #111110;
+  --seam-bg: #111110;
   color: #E8E0D2;
-  border-color: rgba(232, 224, 210, 0.28);
 }
 
 .ss-tag,
