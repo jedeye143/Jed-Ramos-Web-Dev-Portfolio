@@ -557,17 +557,18 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px;
-  background-color: #FFFFFF;
-  color: var(--black);
-  border: 1px solid var(--page-rule);
+  gap: 12px;
+  padding: 0 0 18px;
+  background-color: transparent;
+  color: var(--page-ink);
+  border: none;
+  border-bottom: 1px solid var(--page-rule);
   clip-path: inset(14% 0 0 0);
   transform: translate3d(0, 32px, 0) scale(0.97);
   transition:
     clip-path 0.7s var(--ease) var(--stagger, 0ms),
-    transform 0.7s var(--ease) var(--stagger, 0ms),
-    box-shadow 0.3s var(--ease);
+    transform 0.55s var(--ease) var(--stagger, 0ms),
+    border-color 0.25s ease;
 }
 
 .arch-row.is-in {
@@ -580,8 +581,60 @@
 }
 
 .arch-row.is-in:hover {
-  transform: translate3d(0, -4px, 0) scale(1);
-  box-shadow: 0 20px 44px rgba(17, 17, 16, 0.09);
+  border-bottom-color: var(--page-ink);
+}
+
+.ar-hover-wit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 12px 14px;
+  background-color: rgba(17, 17, 16, 0.92);
+  color: #E8E0D2;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  transform: translateY(102%);
+  transition: transform 0.32s var(--ease);
+  pointer-events: none;
+}
+
+.arch-row:hover .ar-hover-wit {
+  transform: translateY(0);
+}
+
+.ar-inspect-cue {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  background-color: #E8E0D2;
+  color: #111110;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease);
+  pointer-events: none;
+}
+
+.ar-thumb:hover .ar-inspect-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ar-status-wit {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--page-ink);
+  opacity: 0.72;
 }
 
 /* Visual Thumbnail Container (auto-populated from data-img or typographic cover) */
@@ -669,14 +722,14 @@
 .ar-main p {
   font-size: 0.84rem;
   line-height: 1.5;
-  color: #4D4840;
+  color: var(--page-muted);
 }
 
 .ar-main p.wit {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.06rem;
-  color: var(--black);
+  color: var(--page-ink);
 }
 
 .ar-card-foot {
@@ -684,8 +737,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(17, 17, 16, 0.16);
+  padding-top: 8px;
 }
 
 .ar-stack,

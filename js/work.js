@@ -170,9 +170,12 @@
       const title = row.querySelector('h3')?.childNodes[0]?.textContent?.trim() || 'Project';
       const fullTitle = row.querySelector('h3')?.textContent || title;
 
-      // Build clean visual card structure around existing row data
+      // Build clean, frameless editorial Archive item with hover Director's Note
+      const witQuote = row.querySelector('.honest-copy.wit')?.textContent?.trim() || '';
+
       const thumb = document.createElement('div');
       thumb.className = imgPath ? 'ar-thumb' : 'ar-thumb is-typo';
+
       if (imgPath) {
         const img = document.createElement('img');
         img.src = imgPath;
@@ -189,12 +192,38 @@
         thumb.appendChild(sub);
       }
 
+      if (witQuote) {
+        const hoverWit = document.createElement('div');
+        hoverWit.className = 'ar-hover-wit';
+        hoverWit.textContent = witQuote;
+        thumb.appendChild(hoverWit);
+      }
+
+      if (imgPath) {
+        const inspectCue = document.createElement('span');
+        inspectCue.className = 'ar-inspect-cue';
+        inspectCue.textContent = 'INSPECT ↗';
+        thumb.appendChild(inspectCue);
+      }
+
+      const cats = row.dataset.afcat || '';
+      const wittyStatus = cats.includes('live')
+        ? 'LIVE IN PROD ✓'
+        : cats.includes('figma')
+          ? 'AUTO-LAYOUTED ✓'
+          : cats.includes('graphic')
+            ? '47 LAYERS DEEP'
+            : 'ACTUALLY COMPILES ✓';
+
       const metaTop = document.createElement('div');
       metaTop.className = 'ar-meta-top';
       const numSpan = document.createElement('span');
-      numSpan.textContent = `NO. ${String(idx + 1).padStart(2, '0')}`;
+      numSpan.textContent = `NO. ${String(idx + 1).padStart(2, '0')} · ${yearEl ? yearEl.textContent : '2026'}`;
+      const statusSpan = document.createElement('span');
+      statusSpan.className = 'ar-status-wit';
+      statusSpan.textContent = wittyStatus;
       metaTop.appendChild(numSpan);
-      if (yearEl) metaTop.appendChild(yearEl);
+      metaTop.appendChild(statusSpan);
 
       const foot = document.createElement('div');
       foot.className = 'ar-card-foot';
