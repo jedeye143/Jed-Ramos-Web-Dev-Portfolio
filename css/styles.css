@@ -1622,19 +1622,25 @@ body[data-bg="black"] .shapes-bg .sb-2 {
   }
 
   .footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.76rem;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.7rem;
   }
 
   .avail-status {
-    align-items: flex-start;
-    line-height: 1.45;
+    align-items: center;
+    line-height: 1.3;
   }
 
   .avail-dot {
-    margin-top: 5px;
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+
+  .hero-copy-year {
+    white-space: nowrap;
     flex-shrink: 0;
   }
 }
