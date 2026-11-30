@@ -1194,26 +1194,26 @@ body[data-bg="black"] .receipt-tape:hover {
   position: absolute;
   left: 0;
   right: 0;
-  height: 11px;
-  background-size: 18px 11px;
+  height: 8px;
+  background-size: 14px 8px;
   background-repeat: repeat-x;
   pointer-events: none;
 }
 
 .section-seam::before {
-  top: -11px;
+  top: -8px;
   background-image:
     linear-gradient(135deg, transparent 50%, var(--seam-bg) 50%),
     linear-gradient(225deg, transparent 50%, var(--seam-bg) 50%);
-  background-position: 0 0, 9px 0;
+  background-position: 0 0, 7px 0;
 }
 
 .section-seam::after {
-  bottom: -11px;
+  bottom: -8px;
   background-image:
     linear-gradient(315deg, transparent 50%, var(--seam-bg) 50%),
     linear-gradient(45deg, transparent 50%, var(--seam-bg) 50%);
-  background-position: 0 0, 9px 0;
+  background-position: 0 0, 7px 0;
 }
 
 .section-seam.seam-beige {
@@ -1254,17 +1254,28 @@ body[data-bg="black"] .receipt-tape:hover {
 @media (max-width: 760px) {
   .section-seam {
     width: 100%;
-    margin: 22px 0;
+    margin: 24px 0;
     grid-template-columns: 1fr auto;
-    gap: 8px 14px;
-    padding: 18px 18px;
+    gap: 8px 12px;
+    padding: 20px 18px;
+    background-image:
+      radial-gradient(circle at 7px 5px, var(--seam-hole) 1.3px, transparent 1.5px),
+      radial-gradient(circle at 7px calc(100% - 5px), var(--seam-hole) 1.3px, transparent 1.5px);
+    background-size: 14px 100%;
+  }
+
+  .ss-tag,
+  .ss-next {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
   }
 
   .ss-wit {
     grid-column: 1 / -1;
     order: 3;
     text-align: left;
-    font-size: 1rem;
+    font-size: 0.96rem;
+    line-height: 1.38;
   }
 }
 
@@ -1613,7 +1624,17 @@ body[data-bg="black"] .shapes-bg .sb-2 {
   .footer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 8px;
     font-size: 0.76rem;
+  }
+
+  .avail-status {
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .avail-dot {
+    margin-top: 5px;
+    flex-shrink: 0;
   }
 }

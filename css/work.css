@@ -870,6 +870,22 @@
   .archive-section {
     padding: 44px 18px;
   }
+  .arch-divider {
+    margin-top: 20px;
+    padding: 16px 0 12px;
+  }
+  .ad-kicker,
+  .ad-pill {
+    font-size: 0.58rem;
+  }
+  .ad-title {
+    font-size: 1.32rem;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ad-wit {
+    font-size: 0.96rem;
+  }
   .archive-list {
     grid-template-columns: 1fr;
     gap: 16px;

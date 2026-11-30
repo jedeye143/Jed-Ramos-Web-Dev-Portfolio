@@ -359,6 +359,25 @@ body[data-bg="black"] .am-2 {
     padding: 20px 18px 24px;
     gap: 14px;
   }
+  .about-bar {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .about-kicker,
+  .about-progress-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+  .about-progress-label {
+    white-space: nowrap;
+  }
+  .about-progress-wrap {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .about-progress-track {
+    width: 52px;
+  }
   .about-stage {
     grid-template-columns: 1fr;
     gap: 16px;
