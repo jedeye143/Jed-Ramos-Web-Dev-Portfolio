@@ -1,0 +1,223 @@
+/* ==========================================================================
+   PROCESS SECTION — Warm Beige "Agency vs. 1× Jed" Editorial Tracks
+   ========================================================================== */
+
+.process-section {
+  position: relative;
+  z-index: 4;
+  background-color: #E8E0D2;
+  color: #111110;
+  padding: clamp(64px, 9vh, 108px) clamp(24px, 4.5vw, 68px);
+  border-top: 1px solid rgba(17, 17, 16, 0.14);
+}
+
+.pr-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(17, 17, 16, 0.25);
+}
+
+.pr-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: var(--pr-progress, 0%);
+  background-color: #111110;
+  transition: width 0.12s linear;
+}
+
+.pr-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #5A544B;
+  margin-bottom: 10px;
+}
+
+.pr-headline {
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.pr-badge-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: #111110;
+  color: #FAF8F4;
+}
+
+.pr-skip-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: #E8E0D2;
+}
+
+.pr-skip-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  max-width: 18ch;
+  line-height: 1.35;
+}
+
+/* Zero-Box Horizontal Editorial Track Rows */
+.pr-tracks {
+  display: flex;
+  flex-direction: column;
+}
+
+.pr-step {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 18px 36px;
+  padding: clamp(22px, 3vh, 32px) 8px;
+  border-bottom: 1px dashed rgba(17, 17, 16, 0.24);
+  opacity: 0.15;
+  transform: translate3d(-26px, 16px, 0);
+  transition:
+    opacity 0.55s var(--ease) var(--stagger, 0ms),
+    transform 0.65s var(--ease) var(--stagger, 0ms),
+    background-color 0.25s ease,
+    padding-left 0.25s var(--ease);
+}
+
+.pr-step.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.pr-step:hover {
+  background-color: rgba(250, 248, 244, 0.45);
+  padding-left: 16px;
+}
+
+.pr-day {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: #111110;
+  white-space: nowrap;
+}
+
+.pr-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pr-vs {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.pr-agency {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #70695E;
+}
+
+.pr-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+.pr-vs h3 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.pr-wit {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #4D4840;
+  max-width: 64ch;
+}
+
+.pr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.pr-tool {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: #6B6459;
+  white-space: nowrap;
+}
+
+.pr-saved {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  background-color: #111110;
+  color: #E8E0D2;
+  white-space: nowrap;
+}
+
+.pr-disclaimer {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #4D4840;
+}
+
+.prd-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  background-color: #111110;
+  color: #E8E0D2;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .process-section {
+    padding: 48px 18px;
+  }
+  .pr-step {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 0;
+  }
+  .pr-step:hover {
+    padding-left: 0;
+  }
+  .pr-meta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-top: 4px;
+  }
+}

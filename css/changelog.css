@@ -1,0 +1,244 @@
+/* ==========================================================================
+   JOURNEY / TIMELINE SECTION — Year-by-Year Editorial Stage (Paper White)
+   ========================================================================== */
+
+.changelog-section {
+  position: relative;
+  z-index: 4;
+  background-color: #FAF8F4;
+  color: #111110;
+  padding: clamp(64px, 9vh, 108px) clamp(24px, 4.5vw, 68px);
+  border-top: 1px solid rgba(17, 17, 16, 0.12);
+}
+
+.cl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #111110;
+  margin-bottom: clamp(24px, 4vh, 38px);
+}
+
+.cl-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #6B6459;
+  margin-bottom: 10px;
+}
+
+.cl-headline {
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.cl-sub {
+  max-width: 40ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #5A544B;
+}
+
+.cl-sub.wit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: #111110;
+}
+
+/* Interactive Year Selector Strip */
+.cl-years-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(17, 17, 16, 0.22);
+  margin-bottom: clamp(28px, 4.5vh, 48px);
+}
+
+.cl-year-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #70695E;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cl-year-btn:hover {
+  color: #111110;
+}
+
+.cl-year-btn.is-active {
+  color: #111110;
+  font-weight: 600;
+  border-bottom-color: #111110;
+}
+
+/* Asymmetric Editorial Stage */
+.cl-stage {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.cl-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cl-era {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #6B6459;
+}
+
+.cl-big-year {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(5.2rem, 12vw, 9.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #111110;
+  will-change: transform;
+  transition: opacity 0.22s ease, transform 0.3s var(--ease);
+}
+
+.cl-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.cl-nav-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  background-color: #111110;
+  color: #FAF8F4;
+  transition: transform 0.2s ease;
+}
+
+.cl-nav-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cl-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #6B6459;
+}
+
+.cl-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: clamp(0px, 2vw, 24px);
+  border-left: 1px solid rgba(17, 17, 16, 0.16);
+  transition: opacity 0.22s ease, transform 0.28s var(--ease);
+}
+
+.cl-stage.is-swapping .cl-big-year,
+.cl-stage.is-swapping .cl-right {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.cl-story-title {
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.cl-story-body {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #4D4840;
+  max-width: 58ch;
+}
+
+.cl-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cl-highlights span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(17, 17, 16, 0.18);
+  color: #111110;
+}
+
+.cl-wit-note {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(17, 17, 16, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.4;
+  color: #111110;
+}
+
+.cl-wit-note::before {
+  content: 'REALITY CHECK';
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 3px 7px;
+  background-color: #111110;
+  color: #E8E0D2;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .changelog-section {
+    padding: 48px 18px;
+  }
+  .cl-years-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 16px;
+  }
+  .cl-years-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .cl-year-btn {
+    white-space: nowrap;
+  }
+  .cl-stage {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .cl-right {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(17, 17, 16, 0.22);
+  }
+}

@@ -1394,31 +1394,40 @@ body[data-bg="black"] .shapes-bg .sb-2 {
 }
 
 /* Beige-surfaced sections use soft cream + subtle dark shapes */
+.process-section .shapes-bg .sb-1,
 .certs-section .shapes-bg .sb-1,
 .faq-section .shapes-bg .sb-1 {
   fill: rgba(250, 248, 244, 0.42);
 }
 
+.process-section .shapes-bg .sb-2,
 .certs-section .shapes-bg .sb-2,
 .faq-section .shapes-bg .sb-2 {
   fill: rgba(17, 17, 16, 0.04);
 }
 
 /* White-surfaced sections use soft warm beige + subtle dark shapes */
+.changelog-section .shapes-bg .sb-1,
 .archive-section .shapes-bg .sb-1,
+.estimator-section .shapes-bg .sb-1,
 .contact-section .shapes-bg .sb-1 {
   fill: rgba(212, 198, 176, 0.34);
 }
 
+.changelog-section .shapes-bg .sb-2,
 .archive-section .shapes-bg .sb-2,
+.estimator-section .shapes-bg .sb-2,
 .contact-section .shapes-bg .sb-2 {
   fill: rgba(17, 17, 16, 0.035);
 }
 
+.changelog-section>*:not(.shapes-bg),
 .stack-section>*:not(.shapes-bg),
+.process-section>*:not(.shapes-bg),
 .archive-section>*:not(.shapes-bg):not(.arch-float-preview):not(.shot-lightbox),
 .certs-section>*:not(.shapes-bg),
 .faq-section>*:not(.shapes-bg),
+.estimator-section>*:not(.shapes-bg),
 .contact-section>*:not(.shapes-bg):not(.wit-alert-backdrop),
 .site-footer>*:not(.shapes-bg) {
   position: relative;

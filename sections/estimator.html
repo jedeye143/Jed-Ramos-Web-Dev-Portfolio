@@ -1,0 +1,90 @@
+<section class="estimator-section" id="estimator" aria-label="Interactive Project Scope Builder">
+  <div class="est-inner">
+    <header class="est-header">
+      <div>
+        <div class="est-tag">04.8 / SCOPE BUILDER &mdash; ZERO GUESSWORK</div>
+        <h2 class="est-title">Scope your <em>build</em> before we talk.</h2>
+      </div>
+      <p class="est-sub">
+        Click any highlighted phrase below to cycle options—or test a preset—to preview stack, deliverables, and a brutally honest timeline.
+      </p>
+    </header>
+
+    <!-- Interactive Mad-Libs Editorial Statement -->
+    <div class="est-statement-wrap" id="estStatementWrap">
+      <p class="est-statement">
+        I need Jed to craft a
+        <button type="button" class="est-token" id="tokType" data-cycle="type" aria-label="Cycle project type">
+          <span class="est-token-text" id="tokTypeText">Landing / Portfolio</span>
+          <span class="est-token-meta" id="tokTypeMeta">&#8635; 1/4</span>
+        </button>
+        with
+        <button type="button" class="est-token" id="tokScope" data-cycle="scope" aria-label="Cycle feature depth">
+          <span class="est-token-text" id="tokScopeText">Essential MVP</span>
+          <span class="est-token-meta" id="tokScopeMeta">&#8635; 1/3</span>
+        </button>
+        architecture, shipped on a
+        <button type="button" class="est-token" id="tokSpeed" data-cycle="speed" aria-label="Cycle timeline">
+          <span class="est-token-text" id="tokSpeedText">Flexible Pace</span>
+          <span class="est-token-meta" id="tokSpeedMeta">&#8635; 1/3</span>
+        </button>
+        timeline.
+      </p>
+
+      <div class="est-presets" aria-label="Quick scope presets">
+        <span class="est-presets-label">QUICK PRESETS:</span>
+        <button type="button" class="est-preset-btn active" data-preset="weekend">Weekend MVP</button>
+        <button type="button" class="est-preset-btn" data-preset="saas">Full-Stack Launch</button>
+        <button type="button" class="est-preset-btn" data-preset="android">Android + API</button>
+        <button type="button" class="est-preset-btn" data-preset="impossible">Impossible Rush (Test Me)</button>
+        <button type="button" class="est-shuffle-btn" id="estShuffleBtn" title="Randomize scope">&#8635; Surprise Me</button>
+      </div>
+    </div>
+
+    <!-- Unified Full-Width Verdict & Deliverables Strip -->
+    <div class="est-verdict" id="estVerdict" aria-live="polite">
+      <div class="est-verdict-top">
+        <div class="est-v-metric">
+          <span class="est-v-label">REALISTIC TURNAROUND</span>
+          <span class="est-v-eta" id="etEta">4&ndash;6 Days</span>
+        </div>
+        <div class="est-v-metric">
+          <span class="est-v-label">RECOMMENDED STACK</span>
+          <span class="est-v-stack" id="etStack">HTML5 &middot; CSS3 &middot; JS &middot; Tailwind</span>
+        </div>
+        <div class="est-v-metric">
+          <span class="est-v-label">HEADCOUNT NEEDED</span>
+          <span class="est-v-stack" id="etHeadcount">1&times; Jed (Not 4 Hires)</span>
+        </div>
+        <div class="est-v-status">
+          <span class="est-badge" id="etBadge">READY TO BUILD</span>
+        </div>
+      </div>
+
+      <div class="est-verdict-bottom">
+        <div class="est-v-quote-col">
+          <div class="est-v-label-dark">JED&rsquo;S HONEST VERDICT</div>
+          <blockquote class="est-v-quote" id="etQuote">
+            &ldquo;Clean, intentional, and shipped without a single 45-minute &lsquo;alignment&rsquo; call.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="est-v-deliverables">
+          <div class="est-v-label-dark">WHAT ACTUALLY SHIPS</div>
+          <ul class="est-deliver-list" id="etDeliverables">
+            <li>Custom Figma layout &amp; editorial typography</li>
+            <li>Smooth scroll &amp; 60fps mobile optimization</li>
+            <li>Live deploy + clean source repository</li>
+          </ul>
+        </div>
+
+        <div class="est-v-action">
+          <button type="button" class="est-send-btn" id="etSendBtn">
+            <span>Pre-Fill This Brief Below</span>
+            <span aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

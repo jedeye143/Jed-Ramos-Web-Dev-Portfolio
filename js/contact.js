@@ -390,6 +390,16 @@
         statusEl.classList.remove('is-error');
         statusEl.textContent = 'DISPATCHING BRIEF...';
 
+        const timestamp = new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila',
+          month: 'short',
+          day: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date());
+
         try {
           const res = await fetch('https://formsubmit.co/ajax/jedramos246@gmail.com', {
             method: 'POST',
@@ -401,6 +411,7 @@
               name,
               email,
               objective,
+              submitted_at: `${timestamp} (GMT+8 · Manila)`,
               message,
               _subject: `[Portfolio · ${objective}] New message from ${name}`,
             }),
@@ -413,14 +424,6 @@
           if (liveClient) liveClient.textContent = 'TBD';
 
           const safeName = name.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-          const timestamp = new Intl.DateTimeFormat('en-PH', {
-            timeZone: 'Asia/Manila',
-            month: 'short',
-            day: '2-digit',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          }).format(new Date());
 
           showWitAlert({
             stamp: 'BRIEF SENT ✓',

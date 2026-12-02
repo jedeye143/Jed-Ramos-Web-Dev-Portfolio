@@ -143,10 +143,13 @@
 
   const SECTION_LABELS = {
     about: '02 / ABOUT',
+    changelog: '02.2 / GIT LOG',
     stack: '02.5 / SPEC SHEET',
+    process: '02.8 / PROCESS',
     work: '03 / WORK',
     certificates: '03.8 / CERTIFICATES',
     faq: '04.5 / INTERROGATION',
+    estimator: '04.8 / ESTIMATOR',
     contact: '05 / CONTACT'
   };
 
@@ -210,6 +213,33 @@
         <path class="sb-2" d="M0 10 C130 10, 220 70, 290 170 H0 Z" />
         <path class="sb-1" d="M160 170 C215 95, 330 70, 460 170 Z" />
         <path class="sb-line" d="M0 32 C125 32, 235 90, 320 170" />
+      </svg>`,
+
+    '.changelog-section': `
+      <svg class="sb-piece sb-tr" viewBox="0 0 380 260" fill="none">
+        <path class="sb-1" d="M40 0 H380 V240 C260 205, 165 115, 40 0 Z" />
+        <path class="sb-line" d="M20 0 C150 118, 255 210, 380 250" />
+      </svg>
+      <svg class="sb-piece sb-bl" viewBox="0 0 440 160" fill="none">
+        <path class="sb-2" d="M0 20 C150 20, 290 70, 440 160 H0 Z" />
+      </svg>`,
+
+    '.process-section': `
+      <svg class="sb-piece sb-tl" viewBox="0 0 340 200" fill="none">
+        <path class="sb-1" d="M0 0 H320 C245 95, 130 155, 0 190 Z" />
+        <path class="sb-line" d="M0 205 C140 165, 260 100, 335 0" />
+      </svg>
+      <svg class="sb-piece sb-br" viewBox="0 0 680 340" fill="none">
+        <path class="sb-1" d="M680 80 C515 115, 345 210, 200 340 H680 Z" />
+      </svg>`,
+
+    '.estimator-section': `
+      <svg class="sb-piece sb-tl" viewBox="0 0 340 220" fill="none">
+        <path class="sb-1" d="M0 0 H300 C255 110, 145 180, 0 210 Z" />
+      </svg>
+      <svg class="sb-piece sb-br" viewBox="0 0 680 360" fill="none">
+        <path class="sb-2" d="M680 60 C510 120, 355 230, 210 360 H680 Z" />
+        <path class="sb-line" d="M180 360 C335 215, 495 105, 680 45" />
       </svg>`,
 
     '.stack-section': `
@@ -291,7 +321,7 @@
   injectSectionShapes();
   const mountObserver = new MutationObserver(injectSectionShapes);
   document
-    .querySelectorAll('#aboutMount, #stackMount, #workMount, #certsMount, #faqMount, #contactMount, #footerMount')
+    .querySelectorAll('#aboutMount, #changelogMount, #stackMount, #processMount, #workMount, #certsMount, #faqMount, #estimatorMount, #contactMount, #footerMount')
     .forEach((m) => mountObserver.observe(m, { childList: true }));
 
   // Interactive Fragile Tear-Strip Rip Feedback
